@@ -2,12 +2,19 @@
 interface Props {
   title?: string;
   description?: string;
+  canonicalUrl?: string;
 }
 
 const { 
   title = 'Beaver Habit Tracker - Simple habit tracking without goals',
-  description = 'A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.'
+  description = 'A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.',
+  canonicalUrl,
 } = Astro.props;
+
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath === '/' ? '/' : rawPath.replace(/\/+$/, '');
+const pageUrl = canonicalUrl ?? `https://beaverhabits.com${normalizedPath}`;
+const isHome = normalizedPath === '/';
 
 const paddleToken = import.meta.env.PADDLE_CLIENT_SIDE_TOKEN;
 const paddleSandbox = (import.meta.env.PADDLE_SANDBOX ?? 'false');
@@ -24,21 +31,21 @@ const isDev = import.meta.env.DEV;
     <link rel="icon" type="image/svg+xml" href="/landing/statics/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-      <link rel="canonical" href="https://beaverhabits.com" />
+      <link rel="canonical" href={pageUrl} />
       <meta name="robots" content="index, follow" />
 
       <!-- Open Graph -->
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content="https://beaverhabits.com" />
-      <meta property="og:image" content="/landing/statics/screenshot-1.jpg" />
+      <meta property="og:url" content={pageUrl} />
+      <meta property="og:image" content="https://beaverhabits.com/landing/statics/screenshot-1.jpg" />
 
       <!-- Twitter -->
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content="/landing/statics/screenshot-1.jpg" />
+      <meta name="twitter:image" content="https://beaverhabits.com/landing/statics/screenshot-1.jpg" />
 
       <!-- Structured data - Organization -->
       <script type="application/ld+json">
@@ -62,99 +69,58 @@ const isDev = import.meta.env.DEV;
         }
       </script>
 
-      <!-- Structured data - WebSite with SearchAction -->
-      <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "url": "https://beaverhabits.com",
-          "name": "Beaver Habit Tracker",
-          "description": "A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": "https://beaverhabits.com/search?q={search_term_string}",
-            "query-input": "required name=search_term_string"
-          }
-        }
-      </script>
-
-      <!-- Structured data - SoftwareApplication -->
-      <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          "name": "Beaver Habit Tracker",
-          "description": "A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.",
-          "url": "https://beaverhabits.com",
-          "applicationCategory": "LifestyleApplication",
-          "operatingSystem": "Web, iOS, Android",
-          "offers": {
-            "@type": "AggregateOffer",
-            "priceCurrency": "USD",
-            "lowPrice": "0",
-            "highPrice": "9.90",
-            "offerCount": "2"
-          },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "ratingCount": "150",
-            "bestRating": "5"
-          },
-          "author": {
-            "@type": "Person",
-            "name": "Henry Zhu",
-            "url": "https://github.com/daya0576"
-          },
-          "screenshot": [
-            "https://beaverhabits.com/landing/statics/screenshot-1.jpg",
-            "https://beaverhabits.com/landing/statics/screenshot-2.jpg",
-            "https://beaverhabits.com/landing/statics/screenshot-3.jpg"
-          ],
-          "featureList": [
-            "Habit tracking without goals",
-            "Visual streak tracking",
-            "Daily backup",
-            "Export & Import",
-            "RESTful API",
-            "Self-hosted option"
-          ]
-        }
-      </script>
-
-      <!-- Structured data - FAQPage -->
-      <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
+      {isHome && (
+        <>
+          <!-- Structured data - WebSite -->
+          <script type="application/ld+json">
             {
-              "@type": "Question",
-              "name": "What is Beaver Habit Tracker?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Beaver Habit Tracker is a simple habit tracking app without goals. It helps you track your daily habits with visual streaks, focusing on progress rather than pressure."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is Beaver Habit Tracker free?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, Beaver Habit Tracker offers a free plan with key features. Pro version with unlimited habits and advanced features is available for $9.90 lifetime license."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I self-host Beaver Habit Tracker?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, Beaver Habit Tracker is open-source and can be self-hosted using Docker. Visit our GitHub repository for installation instructions."
-              }
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "url": "https://beaverhabits.com/",
+              "name": "Beaver Habit Tracker",
+              "description": "A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress."
             }
-          ]
-        }
-      </script>
+          </script>
+
+          <!-- Structured data - SoftwareApplication -->
+          <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": "Beaver Habit Tracker",
+              "description": "A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.",
+              "url": "https://beaverhabits.com/",
+              "applicationCategory": "LifestyleApplication",
+              "operatingSystem": "Web, iOS, Android",
+              "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "USD",
+                "lowPrice": "0",
+                "highPrice": "9.90",
+                "offerCount": "2"
+              },
+              "author": {
+                "@type": "Person",
+                "name": "Henry Zhu",
+                "url": "https://github.com/daya0576"
+              },
+              "screenshot": [
+                "https://beaverhabits.com/landing/statics/screenshot-1.jpg",
+                "https://beaverhabits.com/landing/statics/screenshot-2.jpg",
+                "https://beaverhabits.com/landing/statics/screenshot-3.jpg"
+              ],
+              "featureList": [
+                "Habit tracking without goals",
+                "Visual streak tracking",
+                "Daily backup",
+                "Export & Import",
+                "RESTful API",
+                "Self-hosted option"
+              ]
+            }
+          </script>
+        </>
+      )}
       
       <!-- Paddle Checkout -->
       <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
