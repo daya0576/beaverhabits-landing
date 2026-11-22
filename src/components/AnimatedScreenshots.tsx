@@ -44,14 +44,20 @@ export default function AnimatedScreenshots() {
 
   const screenshots = [
     {
+      avif: '/landing/statics/screenshot-2.avif',
+      webp: '/landing/statics/screenshot-2.webp',
       src: '/landing/statics/screenshot-2.jpg',
       alt: 'Habit calendar view with streak visualization',
     },
     {
+      avif: '/landing/statics/screenshot-1.avif',
+      webp: '/landing/statics/screenshot-1.webp',
       src: '/landing/statics/screenshot-1.jpg',
       alt: 'Habit list view showing daily tracking',
     },
     {
+      avif: '/landing/statics/screenshot-3.avif',
+      webp: '/landing/statics/screenshot-3.webp',
       src: '/landing/statics/screenshot-3.jpg',
       alt: 'Habit statistics and progress tracking',
     },
@@ -116,17 +122,24 @@ export default function AnimatedScreenshots() {
               boxShadow: `0 ${10 + shadowIntensity * 15}px ${30 + shadowIntensity * 30}px rgba(0, 0, 0, ${0.2 + shadowIntensity * 0.3})`,
             }}
           >
-            <img
-              src={screenshot.src}
-              alt={screenshot.alt}
-              className="w-full object-cover"
-              style={{
-                height: '112.5%',
-                objectPosition: 'center',
-                marginTop: '-12.5%',
-              }}
-              loading="lazy"
-            />
+            <picture className="contents">
+              <source srcSet={screenshot.avif} type="image/avif" />
+              <source srcSet={screenshot.webp} type="image/webp" />
+              <img
+                src={screenshot.src}
+                alt={screenshot.alt}
+                width={1170}
+                height={2532}
+                className="w-full object-cover"
+                style={{
+                  height: '112.5%',
+                  objectPosition: 'center',
+                  marginTop: '-12.5%',
+                }}
+                decoding="async"
+                loading="lazy"
+              />
+            </picture>
           </figure>
         );
       })}
