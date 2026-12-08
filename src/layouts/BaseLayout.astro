@@ -55,7 +55,7 @@ const isDev = import.meta.env.DEV;
           "@type": "Organization",
           "name": "Beaver Habit Tracker",
           "url": "https://beaverhabits.com",
-          "logo": "https://beaverhabits.com/landing/statics/favicon.svg",
+          "logo": "https://beaverhabits.com/statics/images/apple-touch-icon-v4.png",
           "sameAs": [
             "https://github.com/daya0576/beaverhabits",
             "https://apps.apple.com/app/beaver-habit-tracker/id6761638183",
@@ -126,7 +126,7 @@ const isDev = import.meta.env.DEV;
       )}
       
       <!-- Paddle Checkout -->
-      <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+      <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
       <script define:vars={{ paddleToken, paddleSandbox, isDev }}>
         // Debug: Print environment variables (dev only)
         if (isDev) {
