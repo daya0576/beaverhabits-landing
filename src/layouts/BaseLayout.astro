@@ -27,7 +27,7 @@ const isDev = import.meta.env.DEV;
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="keywords" content="habit tracking, tracking habit, habit tracker, habit tracker app, daily habits, streaks" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="apple-itunes-app" content="app-id=6761638183" />
     <link rel="icon" type="image/svg+xml" href="/landing/statics/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
@@ -41,6 +41,7 @@ const isDev = import.meta.env.DEV;
       <meta property="og:description" content={description} />
       <meta property="og:url" content={pageUrl} />
       <meta property="og:image" content="https://beaverhabits.com/landing/statics/screenshot-1.jpg" />
+      <meta property="og:site_name" content="Beaver Habit Tracker" />
 
       <!-- Twitter -->
       <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +56,7 @@ const isDev = import.meta.env.DEV;
           "@type": "Organization",
           "name": "Beaver Habit Tracker",
           "url": "https://beaverhabits.com",
-          "logo": "https://beaverhabits.com/landing/statics/favicon.svg",
+          "logo": "https://beaverhabits.com/statics/images/apple-touch-icon-v4.png",
           "sameAs": [
             "https://github.com/daya0576/beaverhabits",
             "https://apps.apple.com/app/beaver-habit-tracker/id6761638183",
@@ -126,7 +127,7 @@ const isDev = import.meta.env.DEV;
       )}
       
       <!-- Paddle Checkout -->
-      <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+      <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
       <script define:vars={{ paddleToken, paddleSandbox, isDev }}>
         // Debug: Print environment variables (dev only)
         if (isDev) {
