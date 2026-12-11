@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function AnimatedScreenshots() {
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!containerRef.current) return;
+      const desktop = window.innerWidth >= 640;
+      setIsDesktop(desktop);
+      if (!desktop || !containerRef.current) return;
 
       const rect = containerRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
@@ -14,7 +17,6 @@ export default function AnimatedScreenshots() {
       // Calculate how much the element is in view
       // When element enters from bottom, progress goes from 0 to 1
       const elementTop = rect.top;
-      const elementHeight = rect.height;
       
       // Start animation when element is about to enter viewport
       const startPoint = windowHeight;
@@ -33,7 +35,7 @@ export default function AnimatedScreenshots() {
     // Initial check
     handleScroll();
     
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll);
     
     return () => {
@@ -103,7 +105,7 @@ export default function AnimatedScreenshots() {
   return (
     <div
       ref={containerRef}
-      className="w-full max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3"
+      className="flex overflow-x-auto snap-x snap-mandatory scroll-px-6 gap-4 -mx-4 px-6 pb-2 no-scrollbar sm:w-full sm:max-w-5xl sm:mx-auto sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible"
     >
       {screenshots.map((screenshot, index) => {
         const scale = getImageScale(index);
@@ -115,12 +117,20 @@ export default function AnimatedScreenshots() {
         return (
           <figure
             key={index}
-            className="transition-all duration-300 ease-out overflow-hidden rounded-lg"
-            style={{
-              transform: `scale(${scale}) translateY(${yOffset}px) rotate(${rotation}deg)`,
-              opacity,
-              boxShadow: `0 ${10 + shadowIntensity * 15}px ${30 + shadowIntensity * 30}px rgba(0, 0, 0, ${0.2 + shadowIntensity * 0.3})`,
-            }}
+            className={`w-[72vw] max-w-[260px] shrink-0 snap-start sm:w-auto sm:max-w-none transition-all duration-300 ease-out overflow-hidden rounded-xl sm:rounded-lg ${
+              index === 1 ? 'order-first sm:order-none' : ''
+            }`}
+            style={
+              isDesktop
+                ? {
+                    transform: `scale(${scale}) translateY(${yOffset}px) rotate(${rotation}deg)`,
+                    opacity,
+                    boxShadow: `0 ${10 + shadowIntensity * 15}px ${30 + shadowIntensity * 30}px rgba(0, 0, 0, ${0.2 + shadowIntensity * 0.3})`,
+                  }
+                : {
+                    boxShadow: '0 14px 36px rgba(0, 0, 0, 0.4)',
+                  }
+            }
           >
             <picture className="contents">
               <source srcSet={screenshot.avif} type="image/avif" />
@@ -137,7 +147,7 @@ export default function AnimatedScreenshots() {
                   marginTop: '-12.5%',
                 }}
                 decoding="async"
-                loading="lazy"
+                loading={index === 1 ? 'eager' : 'lazy'}
               />
             </picture>
           </figure>

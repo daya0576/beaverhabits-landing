@@ -49,7 +49,7 @@ export default function PricingCard({
   };
 
   return (
-    <div className="bg-[rgb(var(--color-surface))] rounded-lg p-8 border border-gray-800 hover:border-gray-700 transition-colors">
+    <div className="bg-[rgb(var(--color-surface))] rounded-lg p-6 sm:p-8 border border-gray-800 hover:border-gray-700 transition-colors">
       <h3 className="text-2xl font-bold mb-2">
         {title} <span className="text-gray-400">{price}</span>
       </h3>
