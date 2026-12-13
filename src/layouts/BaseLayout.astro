@@ -6,8 +6,8 @@ interface Props {
 }
 
 const { 
-  title = 'Beaver Habit Tracker - Simple habit tracking without goals',
-  description = 'A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.',
+  title = 'Beaver Habit Tracker - Simple Open-Source & iOS Habit Tracker Without Goals',
+  description = 'A minimalist habit tracker without goals for iOS, Web, and self-hosted Docker. Track daily habits with visual streaks—open-source, privacy-first, no pressure.',
   canonicalUrl,
 } = Astro.props;
 
@@ -26,10 +26,11 @@ const isDev = import.meta.env.DEV;
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="keywords" content="habit tracking, tracking habit, habit tracker, habit tracker app, daily habits, streaks" />
+    <meta name="keywords" content="habit tracker, habit tracking, habit tracker without goals, self-hosted habit tracker, open source habit tracker, iOS habit tracker, docker habit tracker, daily habits, streaks" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="apple-itunes-app" content="app-id=6761638183" />
     <link rel="icon" type="image/svg+xml" href="/landing/statics/favicon.svg" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://beaverhabits.com/llms.txt" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
       <link rel="canonical" href={pageUrl} />
@@ -65,9 +66,18 @@ const isDev = import.meta.env.DEV;
           ],
           "founder": {
             "@type": "Person",
+            "@id": "https://changchen.me/#person",
             "name": "Henry Zhu",
-            "jobTitle": "Developer",
-            "url": "https://github.com/daya0576"
+            "alternateName": "daya0576",
+            "jobTitle": "Site Reliability Engineer & Indie Developer",
+            "url": "https://changchen.me/",
+            "sameAs": [
+              "https://changchen.me/",
+              "https://github.com/daya0576",
+              "https://www.linkedin.com/in/daya0576/",
+              "https://cn.linkedin.com/in/daya0576",
+              "https://x.com/daya0576"
+            ]
           }
         }
       </script>
@@ -81,7 +91,7 @@ const isDev = import.meta.env.DEV;
               "@type": "WebSite",
               "url": "https://beaverhabits.com/",
               "name": "Beaver Habit Tracker",
-              "description": "A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress."
+              "description": "A minimalist habit tracker without goals for iOS, Web, and self-hosted Docker. Track daily habits with visual streaks—open-source, privacy-first, no pressure."
             }
           </script>
 
@@ -91,10 +101,10 @@ const isDev = import.meta.env.DEV;
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
               "name": "Beaver Habit Tracker",
-              "description": "A simple habit tracking app without goals. Track your habits with visual streaks, no pressure, just progress.",
+              "description": "A minimalist habit tracker without goals for iOS, Web, and self-hosted Docker. Track daily habits with visual streaks—open-source, privacy-first, no pressure.",
               "url": "https://beaverhabits.com/",
               "applicationCategory": "ProductivityApplication",
-              "operatingSystem": "Web, iOS, iPadOS",
+              "operatingSystem": "Web, iOS, iPadOS, Docker (Self-Hosted)",
               "downloadUrl": "https://apps.apple.com/app/beaver-habit-tracker/id6761638183",
               "offers": {
                 "@type": "AggregateOffer",
@@ -105,8 +115,17 @@ const isDev = import.meta.env.DEV;
               },
               "author": {
                 "@type": "Person",
+                "@id": "https://changchen.me/#person",
                 "name": "Henry Zhu",
-                "url": "https://github.com/daya0576"
+                "alternateName": "daya0576",
+                "url": "https://changchen.me/",
+                "sameAs": [
+                  "https://changchen.me/",
+                  "https://github.com/daya0576",
+                  "https://www.linkedin.com/in/daya0576/",
+                  "https://cn.linkedin.com/in/daya0576",
+                  "https://x.com/daya0576"
+                ]
               },
               "screenshot": [
                 "https://beaverhabits.com/landing/statics/screenshot-1.jpg",
@@ -116,10 +135,52 @@ const isDev = import.meta.env.DEV;
               "featureList": [
                 "Habit tracking without goals",
                 "Visual streak tracking",
-                "Daily backup",
-                "Export & Import",
-                "RESTful API",
-                "Self-hosted option"
+                "Offline-first iOS app with optional iCloud sync",
+                "Self-hosted Docker deployment",
+                "Daily backup, JSON/CSV Export & Import",
+                "RESTful API"
+              ]
+            }
+          </script>
+
+          <!-- Structured data - FAQPage -->
+          <script type="application/ld+json">
+            {
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "What does habit tracking without goals mean?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Instead of rigid numeric targets or guilt-inducing broken goals, Beaver Habit Tracker focuses on showing up. Every check-in builds visible streak momentum so consistency itself becomes the reward."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I self-host Beaver Habit Tracker with Docker?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Beaver Habit Tracker is open-source (MIT/Apache) on GitHub (daya0576/beaverhabits) and ships an official Docker image so you can run it on your own Homelab, NAS, or VPS with full data ownership."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is there a native iOS app?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. Beaver Habit Tracker is available on the Apple App Store for iPhone and iPad. It works locally offline by default without an account, with optional iCloud sync."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I export and back up my habit history?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. You own your data and can export or import your full habit history anytime in open JSON format, plus access it programmatically via the built-in REST API."
+                  }
+                }
               ]
             }
           </script>
