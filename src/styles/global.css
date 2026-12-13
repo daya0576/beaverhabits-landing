@@ -16,3 +16,12 @@
     @apply h-full min-h-screen bg-gradient-to-b from-[rgb(var(--color-background))] via-[rgb(15_15_15)] to-[rgb(var(--color-background))] text-gray-100 bg-fixed;
   }
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

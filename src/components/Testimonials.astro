@@ -15,19 +15,19 @@ const testimonials = [
 ];
 ---
 
-<section class="py-36 px-4 bg-[rgb(var(--color-background))]">
+<section class="py-16 sm:py-24 md:py-36 px-4 bg-[rgb(var(--color-background))]">
   <div class="container mx-auto max-w-6xl">
-    <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold mb-4">
+    <div class="text-center mb-10 sm:mb-16">
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
         Why users <span class="text-red-500">❤️</span> BeaverHabits
       </h2>
-      <p class="text-xl text-gray-400">Join thousands of happy users building better habits</p>
+      <p class="text-base sm:text-xl text-gray-400">Join thousands of happy users building better habits</p>
     </div>
     
-    <div class="grid md:grid-cols-2 gap-6">
+    <div class="grid md:grid-cols-2 gap-4 sm:gap-6">
       {testimonials.map((testimonial) => (
-        <blockquote class="bg-[rgb(var(--color-background))] border border-gray-800 hover:border-gray-700 rounded-xl p-8 text-gray-300 transition-colors">
-          <p class="text-lg leading-relaxed">{testimonial.text}</p>
+        <blockquote class="bg-[rgb(var(--color-background))] border border-gray-800 hover:border-gray-700 rounded-xl p-5 sm:p-8 text-gray-300 transition-colors">
+          <p class="text-base sm:text-lg leading-relaxed">{testimonial.text}</p>
         </blockquote>
       ))}
     </div>
