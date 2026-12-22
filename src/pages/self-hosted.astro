@@ -1,0 +1,69 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout
+  title="Self-Hosted Habit Tracker with Docker - Beaver Habit Tracker"
+  description="Run Beaver Habit Tracker on your own server, NAS, or Homelab with Docker. Single-command setup, local JSON or SQLite storage, REST API, and native iOS sync."
+  canonicalPath="/self-hosted"
+  eyebrow="Self-Hosting Guide"
+  heading="Self-Hosted Habit Tracker with Docker"
+  lead="Deploy Beaver Habit Tracker on your own VPS, Unraid, Synology, or Raspberry Pi in under a minute—with plain files, full data ownership, and native iOS sync."
+>
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">Why Self-Host?</h2>
+    <p class="text-gray-400">
+      Beaver Habit Tracker is open-source (<code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">daya0576/beaverhabits</code>) and ships official multi-architecture Docker images (<code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">linux/amd64</code>, <code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">linux/arm64</code>, and <code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">linux/arm/v7</code>). The container runs as unprivileged <code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">nobody</code> and keeps your entire habit history on a single mounted directory.
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">1. Quick Start with Docker CLI</h2>
+    <p class="text-gray-400">Create a host folder owned by your user ID and start the container:</p>
+    <pre class="bg-[rgb(var(--color-surface))] border border-gray-800 rounded-xl p-4 overflow-x-auto text-sm text-gray-200"><code>mkdir -p ./beaver
+docker run -d --name beaverhabits \
+  -u $(id -u):$(id -g) \
+  -e HABITS_STORAGE=USER_DISK \
+  -v ./beaver/:/app/.user/ \
+  -p 8080:8080 \
+  daya0576/beaverhabits:latest</code></pre>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">2. Production Docker Compose</h2>
+    <p class="text-gray-400">For Homelab servers, Unraid, or reverse proxies (Caddy, Traefik, Cloudflare Tunnel):</p>
+    <pre class="bg-[rgb(var(--color-surface))] border border-gray-800 rounded-xl p-4 overflow-x-auto text-sm text-gray-200"><code>services:
+  beaverhabits:
+    image: daya0576/beaverhabits:latest
+    container_name: beaverhabits
+    user: "1000:1000"
+    restart: unless-stopped
+    environment:
+      - HABITS_STORAGE=DATABASE          # SQLite (habits.db) or USER_DISK (JSON)
+      - FIRST_DAY_OF_WEEK=0              # 0 = Monday, 6 = Sunday
+      - INDEX_HABIT_DATE_COLUMNS=5
+      - ENABLE_IOS_STANDALONE=true
+    volumes:
+      - ./beaver:/app/.user
+    ports:
+      - "8080:8080"</code></pre>
+    <p class="text-sm text-gray-400">
+      Running behind a single-user LAN or Zero-Trust proxy? Set <code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">TRUSTED_LOCAL_EMAIL=you@example.com</code> to bypass the login prompt automatically.
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">3. Storage, Backups & REST API</h2>
+    <ul class="list-disc pl-5 space-y-2 text-gray-400">
+      <li><strong class="text-gray-200">Plain-file portability:</strong> Export or import your complete history as human-readable JSON anytime from the web UI.</li>
+      <li><strong class="text-gray-200">Built-in REST API:</strong> Automate check-ins from Apple Shortcuts, Home Assistant, Stream Deck, or scripts via <code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">/api/v1/habits</code>.</li>
+      <li><strong class="text-gray-200">Native iOS & iPadOS Sync:</strong> Point the <a href="/ios" class="text-blue-400 hover:text-blue-300 underline underline-offset-4">official iOS app</a> to your self-hosted URL for offline-first check-ins with automatic merge sync.</li>
+    </ul>
+  </section>
+
+  <section class="pt-6 border-t border-gray-800 flex flex-wrap gap-4 text-sm">
+    <a href="https://beaverhabits.com/demo" class="bg-blue-500 hover:bg-blue-600 text-white font-medium px-5 py-2.5 rounded-md transition-colors">Open Live Demo</a>
+    <a href="https://github.com/daya0576/beaverhabits" target="_blank" rel="noopener" class="border border-gray-700 hover:border-gray-500 text-gray-200 font-medium px-5 py-2.5 rounded-md transition-colors">View Source on GitHub</a>
+    <a href="https://github.com/daya0576/beaverhabits/wiki/Environment-variables" target="_blank" rel="noopener" class="border border-gray-700 hover:border-gray-500 text-gray-200 font-medium px-5 py-2.5 rounded-md transition-colors">Environment Variables Wiki</a>
+  </section>
+</GuideLayout>

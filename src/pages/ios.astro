@@ -1,0 +1,43 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout
+  title="Offline-First iOS & iPadOS Habit Tracker - Beaver Habit Tracker"
+  description="Native SwiftUI habit tracker for iPhone and iPad. Works offline by default with no account or tracking SDKs, plus optional iCloud or self-hosted Docker sync."
+  canonicalPath="/ios"
+  eyebrow="iPhone & iPad App"
+  heading="Offline-First iOS & iPadOS Habit Tracker"
+  lead="A fast, native SwiftUI client for Beaver Habit Tracker—offline by default with zero account requirement, zero analytics SDKs, and flexible sync when you want it."
+>
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">Local First, No Account Required</h2>
+    <p class="text-gray-400">
+      Open the app and start tracking immediately. In Local mode, your habits, completions, notes, and reminders stay on your device in plain JSON with automatic 14-day rolling backups. There are no ad networks, analytics trackers, or mandatory cloud sign-ups.
+    </p>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">Native Interactions</h2>
+    <ul class="list-disc pl-5 space-y-2 text-gray-400">
+      <li><strong class="text-gray-200">Multi-day check-in grid:</strong> 5-day compact grid on iPhone and 7-day grid on iPad for quick one-hand check-ins and yesterday catch-ups.</li>
+      <li><strong class="text-gray-200">0.3s long-press notes:</strong> Press and hold any cell on the list, monthly calendar, or streak heatmap to add daily notes.</li>
+      <li><strong class="text-gray-200">Smart daily reminders:</strong> Schedule multiple daily reminder times per habit; once today is checked off, remaining reminders for the day are skipped automatically.</li>
+    </ul>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-xl font-semibold text-gray-100">Three Storage & Sync Modes</h2>
+    <ul class="list-disc pl-5 space-y-2 text-gray-400">
+      <li><strong class="text-gray-200">Local Only:</strong> Free offline storage on your iPhone or iPad.</li>
+      <li><strong class="text-gray-200">iCloud Sync:</strong> Optional subscription syncing your dataset across iPhone, iPad, and Mac via your personal iCloud account.</li>
+      <li><strong class="text-gray-200">Self-Hosted Server:</strong> Connect directly to <code class="text-gray-200 bg-gray-900 px-1.5 py-0.5 rounded">beaverhabits.com</code> or your own <a href="/self-hosted" class="text-blue-400 hover:text-blue-300 underline underline-offset-4">Docker self-hosted server</a> with conflict-free per-record sync.</li>
+    </ul>
+  </section>
+
+  <section class="pt-6 border-t border-gray-800 flex flex-wrap gap-4 text-sm">
+    <a href="https://apps.apple.com/app/beaver-habit-tracker/id6761638183" target="_blank" rel="noopener" class="bg-blue-500 hover:bg-blue-600 text-white font-medium px-5 py-2.5 rounded-md transition-colors">Download on the App Store</a>
+    <a href="https://beaverhabits.com/demo" class="border border-gray-700 hover:border-gray-500 text-gray-200 font-medium px-5 py-2.5 rounded-md transition-colors">Try Web Live Demo</a>
+    <a href="/privacy/ios" class="border border-gray-700 hover:border-gray-500 text-gray-200 font-medium px-5 py-2.5 rounded-md transition-colors">iOS Privacy Policy</a>
+  </section>
+</GuideLayout>

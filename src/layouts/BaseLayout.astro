@@ -187,9 +187,9 @@ const isDev = import.meta.env.DEV;
         </>
       )}
       
-      <!-- Paddle Checkout -->
-      <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-      <script define:vars={{ paddleToken, paddleSandbox, isDev }}>
+      <!-- Paddle Checkout (Homepage pricing only) -->
+      {isHome && <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>}
+      {isHome && <script define:vars={{ paddleToken, paddleSandbox, isDev }}>
         // Debug: Print environment variables (dev only)
         if (isDev) {
           console.log('[Paddle Config]', {
@@ -235,7 +235,7 @@ const isDev = import.meta.env.DEV;
             initPaddle();
           }, 100);
         })();
-      </script>
+      </script>}
 
       <!-- Umami Analytics (Production only) -->
       {!isDev && (
